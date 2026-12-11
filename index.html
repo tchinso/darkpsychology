@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="다크 심리학을 한 장씩 읽고, 일상 속 다섯 상황에서 대응을 연습하는 미니앱">
+  <title>눈치전쟁 — 좆소 생존 매뉴얼</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/cards-first.js"></script>
+  <script defer src="data/cards-second.js"></script>
+  <script defer src="data/practice-a01.js"></script>
+  <script defer src="data/practice-a38.js"></script>
+  <script defer src="data/practice-b01.js"></script>
+  <script defer src="data/practice-b38.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="학습 메뉴">
+      <button class="brand" type="button" data-view="study" aria-label="눈치전쟁 브리핑">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <strong class="brand-wordmark">눈치전쟁</strong>
+      </button>
+
+      <nav class="navigation" aria-label="메뉴">
+        <p class="sidebar-caption">학습</p>
+        <button class="nav-item is-active" type="button" data-view="study" aria-current="page">
+          <span class="icon icon-bolt" aria-hidden="true"></span>브리핑
+        </button>
+        <button class="nav-item" type="button" data-view="all">
+          <span class="icon icon-grid" aria-hidden="true"></span>전체 카드
+          <span class="nav-count" data-stat="total"></span>
+        </button>
+        <button class="nav-item" type="button" data-view="saved">
+          <span class="icon icon-bookmark" aria-hidden="true"></span>저장한 카드
+          <span class="nav-count" data-stat="saved">0</span>
+        </button>
+      </nav>
+
+      <nav class="chapters" aria-label="책 목차">
+        <p class="sidebar-caption">책 목차</p>
+        <ol id="chapter-list" class="chapter-list"></ol>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-label">
+          <span>학습 진도</span>
+          <strong data-stat="progress">0%</strong>
+        </div>
+        <progress id="progress-bar" max="100" value="0" aria-label="학습 진도"></progress>
+        <p class="progress-count"><span data-stat="completed">0</span> / <span data-stat="total"></span> 카드 완료</p>
+      </div>
+    </aside>
+
+    <button type="button" class="menu-scrim" id="menu-scrim" aria-label="학습 메뉴 닫기" tabindex="-1" hidden></button>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-location">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="학습 메뉴 열기" aria-expanded="false" aria-controls="sidebar">
+            <span class="icon icon-menu" aria-hidden="true"></span>
+          </button>
+          <span id="topbar-view">학습실</span>
+        </div>
+        <div class="topbar-source" title="다크 심리학 2 휘둘리지 않는 법 · 다크 인사이트">
+          <span class="icon icon-book" aria-hidden="true"></span>
+          <span>다크 심리학 2 · 다크 인사이트</span>
+        </div>
+      </header>
+
+      <main class="content" id="main">
+        <div id="study-view" hidden>
+          <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <h1 id="hero-title">좆소 생존 매뉴얼</h1>
+              <p class="hero-description">한 장 읽고, 회사 안팎 다섯 상황에서 대응을 연습해 보세요.</p>
+            </div>
+          </section>
+
+          <section class="briefing" aria-labelledby="briefing-title">
+            <header class="section-head">
+              <h2 id="briefing-title">오늘의 브리핑</h2>
+              <div class="card-counter"><span class="sr-only">카드</span> <strong id="card-position"></strong></div>
+            </header>
+            <div class="study-grid">
+              <article class="lesson-card" aria-labelledby="card-title">
+                <header class="lesson-top">
+                  <div class="card-metadata">
+                    <span class="topic-badge" id="card-topic"></span>
+                    <span class="card-chapter" id="card-chapter"></span>
+                  </div>
+                  <button title="카드 저장" class="bookmark-button" id="bookmark-button" type="button" aria-label="카드 저장" aria-pressed="false">
+                    <span class="icon icon-bookmark" aria-hidden="true"></span>
+                  </button>
+                </header>
+                <span class="sr-only" id="card-number"></span>
+                <h3 id="card-title" tabindex="-1"></h3>
+                <p class="card-lesson" id="card-lesson"></p>
+
+                <div class="examples">
+                  <section class="example example-book" aria-labelledby="card-book-label">
+                    <h4 id="card-book-label">책 속 사례</h4>
+                    <p id="card-book"></p>
+                  </section>
+                  <section class="example example-office" aria-labelledby="office-label">
+                    <h4 id="office-label">좆소 실전</h4>
+                    <p id="card-office"></p>
+                  </section>
+                </div>
+                <p class="card-source"><span class="icon icon-book" aria-hidden="true"></span><span>책에서 찾기</span> <span id="card-page"></span></p>
+              </article>
+
+              <section class="quiz-card" aria-labelledby="quiz-title">
+                <header class="quiz-head">
+                  <span class="quiz-icon" aria-hidden="true">?</span>
+                  <h3 id="quiz-title" tabindex="-1">상황 퀴즈</h3>
+                  <span id="quiz-progress" class="quiz-progress"></span>
+                </header>
+                <div id="quiz-steps" class="quiz-steps" role="group" aria-label="퀴즈 상황 선택"></div>
+                <p id="quiz-scenario" class="quiz-scenario" hidden></p>
+                <p id="quiz-prompt" class="quiz-prompt"></p>
+                <div class="quiz-options" id="quiz-options" role="group" aria-label="응답 선택"></div>
+                <div class="quiz-feedback" id="quiz-feedback" aria-live="polite" hidden>
+                  <strong id="quiz-result"></strong>
+                  <p id="quiz-explanation"></p>
+                </div>
+                <button id="next-quiz" type="button" class="next-quiz" hidden>다음 상황 <span aria-hidden="true">→</span></button>
+              </section>
+            </div>
+
+            <p class="finish-note" id="finish-note" hidden></p>
+            <nav class="card-navigation" aria-label="카드 이동">
+              <button class="previous-button" type="button" id="prev-card"><span aria-hidden="true">←</span> 이전 카드</button>
+              <p class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> 카드 이동</p>
+              <button class="next-button" type="button" id="next-card"><span data-next-label>다음 카드</span><span aria-hidden="true">→</span></button>
+            </nav>
+          </section>
+        </div>
+
+        <section class="collection-view" id="collection-view" aria-labelledby="collection-title" hidden>
+          <header class="collection-header">
+            <div>
+              <h1 id="collection-title" tabindex="-1">전체 카드</h1>
+              <p id="collection-count"></p>
+            </div>
+            <div class="search-field">
+              <span class="icon icon-search" aria-hidden="true"></span>
+              <label class="sr-only" for="search-input">카드 검색</label>
+              <input type="search" id="search-input" placeholder="키워드로 카드 검색" autocomplete="off">
+              <button id="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+            </div>
+          </header>
+          <div id="collection-list" class="collection-list"></div>
+          <p id="collection-empty" class="collection-empty" hidden></p>
+        </section>
+
+        <section class="collection-empty" id="empty-view" hidden>
+          <h1>학습 카드를 불러오지 못했어요</h1>
+          <p>앱 폴더에서 index.html을 다시 열어 주세요.</p>
+        </section>
+        <noscript><p class="collection-empty">브라우저에서 자바스크립트를 켜면 학습 카드를 열 수 있어요.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <div class="sr-only" id="status-message" role="status"></div>
+</body>
+</html>
